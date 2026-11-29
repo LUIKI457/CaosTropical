@@ -1,0 +1,59 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0e7c86"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<title>Caos Tropical • Maquinarama Studios</title>
+<style>
+*{box-sizing:border-box;touch-action:none}#shop,#shop *{touch-action:pan-y}#shop{place-items:start center}#shop .card{margin:auto;padding:14px 0}html,body{margin:0;height:100%;overflow:hidden;background:#0e7c86;font-family:"Trebuchet MS",system-ui,sans-serif}
+canvas{display:block}#hud{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;color:#fff;font-weight:700;text-shadow:0 2px 0 #0006;pointer-events:none}
+#mm{position:fixed;left:12px;top:calc(42px + env(safe-area-inset-top));width:96px;height:96px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 0 #0005}
+.rb{position:fixed;right:12px;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:#0a4f5acc;font-size:22px;padding:0}
+#sb{top:calc(42px + env(safe-area-inset-top))}#mb{top:calc(96px + env(safe-area-inset-top))}
+#joy{position:fixed;left:22px;bottom:calc(84px + env(safe-area-inset-bottom));width:110px;height:110px;border-radius:50%;background:#fff3;border:3px solid #fff8}
+#kn{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#fffd}
+#cb{position:fixed;right:22px;bottom:calc(96px + env(safe-area-inset-bottom));width:74px;height:74px;border-radius:50%;border:3px solid #fff;background:#ff7a3d;font-size:32px}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;gap:6px;background:#0a4f5acc}
+#em{display:flex;gap:4px}#bar button{border:0;border-radius:10px;background:#fff;font-size:20px;padding:6px 9px}
+#ch{flex:1;min-width:0;border:0;border-radius:10px;padding:8px 10px;font-size:16px;touch-action:auto}
+#menu,#shop{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#1fb6c1,#0e7c86);z-index:9}
+#shop{display:none;background:#0a4f5af0;z-index:8;overflow:auto}
+.card{width:min(340px,90vw);text-align:center;color:#fff}.card small{font-weight:700;letter-spacing:.08em}.card h1{font-size:46px;margin:6px 0 16px;line-height:1;text-shadow:0 4px 0 #0b5560}
+.card input{width:100%;font-size:18px;padding:12px;border-radius:12px;border:0;text-align:center;touch-action:auto}
+#sw{display:flex;justify-content:center;gap:10px;margin:14px 0}#sw i{width:34px;height:34px;border-radius:50%;border:3px solid #fff0}#sw i.on{border-color:#fff;transform:scale(1.15)}
+#go,#sx{width:100%;padding:14px;font-size:20px;font-weight:700;border:0;border-radius:14px;background:#ffd23f;color:#3a2b00;box-shadow:0 5px 0 #b8941f}
+.card p{font-size:13px;opacity:.85}#sh{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+#sh button{border:3px solid #fff0;border-radius:14px;background:#fff;padding:8px 2px;display:flex;flex-direction:column;align-items:center;font-family:inherit}#sh button.on{border-color:#ffd23f;background:#fff4c2}#sh span{font-size:34px}#sh small{font-weight:700;color:#444;letter-spacing:0}
+body:not(.pl) #mt,body:not(.pl) #pb,body:not(.pl) #hud,body:not(.pl) #joy,body:not(.pl) #cb,body:not(.pl) #bar,body:not(.pl) .rb,body:not(.pl) #mm{display:none}
+#intro{position:fixed;inset:0;z-index:20;background:radial-gradient(#0d5a66,#04262c);display:grid;place-items:center;transition:opacity .6s}
+.ib{text-align:center;color:#fff}.gear{width:110px;animation:gin 1s cubic-bezier(.2,1.4,.4,1) both,spin 6s linear 1s infinite}
+@keyframes gin{from{transform:scale(0) rotate(-270deg)}to{transform:scale(1) rotate(0)}}@keyframes spin{to{transform:rotate(360deg)}}
+.mn{font:900 30px "Trebuchet MS",sans-serif;letter-spacing:.14em;margin-top:14px;display:flex;justify-content:center}
+.mn span{opacity:0;display:inline-block;animation:li .5s ease-out calc(.8s + var(--i)*.07s) forwards}
+@keyframes li{from{opacity:0;transform:translateY(24px) scale(.6)}to{opacity:1;transform:none}}
+.ms{font:700 15px "Trebuchet MS",sans-serif;letter-spacing:.9em;margin:6px 0 0 .9em;opacity:0;animation:li .6s ease-out 1.8s forwards;color:#ffd23f}
+#load{position:fixed;inset:0;z-index:15;background:linear-gradient(#1fb6c1,#0e7c86);display:grid;place-items:center;transition:opacity .5s;color:#fff;text-align:center}
+#lbw{position:relative;width:min(300px,80vw);height:16px;border-radius:9px;background:#0a4f5a;border:3px solid #fff;margin:40px auto 12px}
+#lb{height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff7a3d);border-radius:6px}#lc{position:absolute;top:-36px;left:0;font-size:30px;transform:translateX(-50%)}
+#menu{background:radial-gradient(circle at 50% 45%,#0000 20%,#06323ad0)}
+#menu .card{background:#06323a88;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:26px;padding:16px 18px 14px;border:2px solid #ffffff55}
+#menu .ttl{font:900 54px/.95 "Chalkboard SE","Comic Sans MS","Trebuchet MS",sans-serif;margin:6px 0 4px;background:linear-gradient(#fff3a6,#ff9e4a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #0b5560);animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+#pv{display:block;margin:0 auto 6px}#go{animation:pu 1.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.04)}}#fi{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(300px,84vw);display:none;text-align:center;color:#fff;font-weight:700;text-shadow:0 2px 0 #0006;z-index:5}#fbar{position:relative;height:22px;border-radius:12px;background:#0a4f5acc;border:3px solid #fff;margin:8px 0}#fz{position:absolute;top:0;bottom:0;background:#5cd65c;border-radius:9px}#fm{position:absolute;top:-4px;width:6px;bottom:-4px;background:#ffd23f;border:2px solid #fff;border-radius:4px}#fb{width:100%;padding:12px;font-size:20px;font-weight:700;border:0;border-radius:14px;background:#ffd23f;color:#3a2b00;box-shadow:0 4px 0 #b8941f}
+#pb{position:fixed;right:106px;bottom:calc(104px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:3px solid #fff;background:#e63946;font-size:26px;padding:0}
+#tb{position:fixed;right:176px;bottom:calc(104px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:3px solid #fff;background:#3a86ff;font-size:26px;padding:0;display:none}#mt{position:fixed;left:116px;right:12px;top:calc(42px + env(safe-area-inset-top));color:#fff;font:700 13px "Trebuchet MS",sans-serif;text-shadow:0 2px 0 #0008;pointer-events:none}
+#ac{width:100%;padding:10px;margin:8px 0 10px;font-size:15px;font-weight:700;border:2px solid #fff8;border-radius:12px;background:#ffffff22;color:#fff;touch-action:manipulation}
+</style></head><body>
+<canvas id="c"></canvas><canvas id="mm" width="96" height="96"></canvas>
+<div id="hud"><b id="co">🪙 0</b><b id="rc"></b><span id="st"></span></div>
+<button class="rb" id="sb">🛍️</button><button class="rb" id="mb">🔊</button>
+<div id="joy"><i id="kn"></i></div><button id="cb">🚗</button><button id="pb">👊</button><button id="tb">💬</button><div id="mt"></div><div id="fi"><b id="ft"></b><div id="fbar"><div id="fz"></div><i id="fm"></i></div><button id="fb">🎣 Fisgar!</button></div>
+<div id="bar"><div id="em"></div><input id="ch" maxlength="80" placeholder="Fala aí…" autocomplete="off"><button id="sd">➤</button></div>
+<div id="shop"><div class="card"><h1 style="font-size:32px">Loja 🛍️</h1><b id="sc"></b><div id="sh"></div><button id="sx">Voltar pro jogo</button></div></div>
+<div id="menu"><div class="card"><small>MAQUINARAMA STUDIOS apresenta</small><h1 class="ttl">Caos<br>Tropical</h1>
+<canvas id="pv" width="140" height="170"></canvas><input id="nm" maxlength="14" placeholder="Seu apelido"><div id="sw"></div><button id="ac">👤 Entrar / Criar conta</button><button id="go">Jogar</button>
+<p>Arquipélago pra explorar: trabalhe, pesque, corra e decore!</p></div></div>
+<div id="load"><div><div style="font-size:36px;font-weight:900;text-shadow:0 4px 0 #0b5560">Caos Tropical</div><div id="lbw"><div id="lb"></div><span id="lc">🦀</span></div><b id="lt">Carregando…</b><p id="tp" style="opacity:.9;font-size:14px;margin:10px 20px"></p></div></div>
+<div id="intro"><div class="ib"><svg class="gear" viewBox="-60 -60 120 120"><g id="gr" fill="#ffd23f" stroke="#fff" stroke-width="3"></g><circle r="14" fill="#04262c"/></svg><div class="mn" id="mn"></div><div class="ms">STUDIOS</div></div></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="net.js"></script><script src="cloud.js"></script><script src="social.js"></script><script src="world.js"></script><script src="game.js"></script><script src="chaos.js"></script><script src="chars.js"></script><script src="extra.js"></script><script src="city.js"></script><script src="menu.js"></script><script src="tutorial.js"></script>
+</body></html>
