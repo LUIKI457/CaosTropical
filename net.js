@@ -3,7 +3,7 @@
    todos espelham o estado. Mensagens são agrupadas a cada TICK ms pra caber no plano grátis. */
 (function () {
   'use strict';
-  const MAX_ROOM = 16, TICK = 200, PEND_MS = 1800, COINS = 50;
+  const TICK = 250, PEND_MS = 1800, COINS = 50;
   const ID = /^[a-z0-9]{3,12}$/i, COL = /^#[0-9a-f]{3,8}$/i, EMO = ['😂', '👋', '❤️', '💥'];
   const num = (v, a, b) => Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : 0;
   const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
@@ -14,7 +14,6 @@
 
   N.onEvt = (e, f) => ((N._l[e] = N._l[e] || new Set()).add(f), () => N._l[e].delete(f));
   const emit = e => (N._l[e] || []).forEach(f => { try { f() } catch (_) {} });
-  const isPublic = n => /^mundo-\d+$/.test(n);
 
   N.enabled = () => !!(window.CaosCloud && window.CaosCloud.client());
 
@@ -109,7 +108,6 @@
     for (const k in st) if (st[k] && st[k][0]) list.push(st[k][0]);
     list.sort((a, b) => (a.t - b.t) || (a.id < b.id ? -1 : 1));
     const idx = list.findIndex(m => m.id === G.me.id);
-    if (idx >= MAX_ROOM && isPublic(N.room)) { N.join('mundo-' + (parseInt(N.room.split('-')[1], 10) + 1)); return } // sala cheia
     N.peers = list; const host = idx === 0;
     if (host && !synced) synced = true; N.isHost = host;
     const ids = new Set(list.map(m => m.id));
@@ -154,10 +152,9 @@
 
   N.start = function (game) {
     G = game || G; if (!G || !N.enabled()) return;
-    const url = new URLSearchParams(location.search).get('sala');
-    const code = url && ID.test(url) ? 'sala-' + url.toLowerCase() : null;
     clearInterval(flushT); flushT = setInterval(flush, TICK);
-    N.join(code || N.room || ((window.CAOS && window.CAOS.ROOM) || 'mundo') + '-1');
+    // Um único mundo público: sem códigos, convites ou shards automáticos.
+    N.join((window.CAOS && window.CAOS.ROOM) || 'caos-global');
   };
   N.rename = () => { track(); if (ch && N.on) ch.track({ id: G.me.id, name: G.me.name, uid: window.CaosCloud.uid(), t: (N.peers.find(p => p.id === G.me.id) || {}).t || Date.now() }) };
   N.stop = function () { stopped = true; gen++; clearTimeout(retryT); retryT = null; clearInterval(flushT); drop(); setOn(false) };

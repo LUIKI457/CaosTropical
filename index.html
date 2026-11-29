@@ -41,6 +41,31 @@ body:not(.pl) #mt,body:not(.pl) #pb,body:not(.pl) #hud,body:not(.pl) #joy,body:n
 #pb{position:fixed;right:106px;bottom:calc(104px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:3px solid #fff;background:#e63946;font-size:26px;padding:0}
 #tb{position:fixed;right:176px;bottom:calc(104px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:3px solid #fff;background:#3a86ff;font-size:26px;padding:0;display:none}#mt{position:fixed;left:116px;right:12px;top:calc(42px + env(safe-area-inset-top));color:#fff;font:700 13px "Trebuchet MS",sans-serif;text-shadow:0 2px 0 #0008;pointer-events:none}
 #ac{width:100%;padding:10px;margin:8px 0 10px;font-size:15px;font-weight:700;border:2px solid #fff8;border-radius:12px;background:#ffffff22;color:#fff;touch-action:manipulation}
+/* Caos Tropical: interface arcade de rua, com contraste alto e alvos táteis. */
+:root{color-scheme:dark;--ink:#102a35;--glass:#102a35dc;--line:#ffffff45;--coral:#ff715b;--sun:#ffd166;--mint:#72e0bd}
+html,body{background:#102a35;color:#fff;font-family:Inter,"Trebuchet MS",system-ui,sans-serif}
+#hud{left:12px;right:12px;align-items:center;gap:8px;z-index:4}
+#hud>*{padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--glass);box-shadow:0 4px 18px #00131b66;backdrop-filter:blur(8px);font-size:13px}
+#co{color:var(--sun)}#rc{color:#fff;max-width:42vw;text-align:center}#st{color:var(--mint);text-align:right}
+#mm{top:calc(58px + env(safe-area-inset-top));left:12px;width:88px;height:88px;border:2px solid #fff;box-shadow:0 5px 20px #00131b88}
+.rb{width:48px;height:48px;border:1px solid #ffffff80;background:var(--glass);box-shadow:0 4px 14px #00131b66;backdrop-filter:blur(8px)}
+#sb{top:calc(58px + env(safe-area-inset-top))}#mb{top:calc(114px + env(safe-area-inset-top))}
+#joy{width:112px;height:112px;background:#102a3580;border:2px solid #ffffff88;box-shadow:0 5px 20px #00131b66;backdrop-filter:blur(5px)}
+#kn{background:linear-gradient(145deg,#fff,#b8eee1);box-shadow:0 2px 8px #00131b99}
+#cb,#pb,#tb{box-shadow:0 5px 18px #00131b88;border:2px solid #fff}
+#cb{background:var(--coral)}#pb{background:#e34b5f}#tb{background:#287ec1}
+#bar{z-index:5;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#102a35f2,#102a35c9);border-top:1px solid #ffffff22;backdrop-filter:blur(10px)}
+#bar button{border:1px solid #ffffff26;border-radius:12px;background:#ffffff14;color:#fff}
+#ch{color:#fff;background:#ffffff12;border:1px solid #ffffff25}#ch::placeholder{color:#c3d3d8}
+#menu{background:radial-gradient(ellipse at 50% 45%,#ff98631c 0,transparent 42%),linear-gradient(145deg,#092831e8,#102a35f0)}
+#menu .card{width:min(380px,90vw);padding:22px 22px 18px;border:1px solid #ffffff35;border-radius:24px;background:linear-gradient(155deg,#183c45ee,#0d2732f2);box-shadow:0 24px 70px #00141dcc;backdrop-filter:blur(14px)}
+#menu .card small{color:var(--mint);letter-spacing:.16em;font-size:10px}
+#menu .ttl{font:1000 clamp(48px,13vw,64px)/.9 Inter,"Trebuchet MS",system-ui,sans-serif;letter-spacing:-.055em;margin:12px 0 6px;background:linear-gradient(160deg,#fff3c4 4%,#ffd166 48%,#ff715b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 5px 0 #071f29);animation:fl 4s ease-in-out infinite}
+#menu .card p{max-width:280px;margin:8px auto 2px;color:#d4e5e5;font-size:13px;line-height:1.45}
+#go,#sx{background:linear-gradient(135deg,#ffdf77,#ffb84d);color:#332714;border:1px solid #fff8;box-shadow:0 5px 0 #b86e38}
+#fi{bottom:calc(166px + env(safe-area-inset-bottom));padding:12px 14px;border:1px solid #ffffff44;border-radius:18px;background:#102a35ed;box-shadow:0 12px 32px #00131b88;backdrop-filter:blur(10px)}
+@media(max-width:520px){#hud{left:8px;right:8px;gap:5px}#hud>*{padding:7px 9px;font-size:11px}#mm{width:78px;height:78px}#joy{width:100px;height:100px}#bar{gap:5px}#em{gap:2px}#bar button{padding:6px 7px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style></head><body>
 <canvas id="c"></canvas><canvas id="mm" width="96" height="96"></canvas>
 <div id="hud"><b id="co">🪙 0</b><b id="rc"></b><span id="st"></span></div>

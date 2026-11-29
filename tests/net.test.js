@@ -1,4 +1,4 @@
-// Teste do multiplayer (net.js) com um "Realtime" falso em memória: 3+ clientes, anfitrião, moedas, queda e sala cheia.
+// Teste do multiplayer (net.js) com um "Realtime" falso em memória: mundo global, anfitrião, moedas e reconexão.
 const vm = require('vm'), fs = require('fs'), path = require('path'), assert = require('assert');
 const code = fs.readFileSync(path.join(__dirname, '..', 'net.js'), 'utf8');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -13,9 +13,9 @@ class Ch {
   fire(type, ev, payload) { this.h.filter(x => x.type === type && x.f.event === ev).forEach(x => x.cb(payload)) }
   send(msg) { this.members().filter(c => c !== this).forEach(c => c.fire('broadcast', msg.event, { payload: JSON.parse(JSON.stringify(msg.payload)) })); return Promise.resolve('ok') }
 }
-function client(id) {
-  const ctx = { console, setTimeout, clearTimeout, setInterval, clearInterval, Promise, JSON, Math, Date, Map, Set, Array, Number, Object, URLSearchParams, location: { search: '' }, document: { addEventListener() {}, hidden: false }, addEventListener() {} };
-  ctx.window = ctx; ctx.CAOS = { ROOM: 'mundo' };
+function client(id, search = '') {
+  const ctx = { console, setTimeout, clearTimeout, setInterval, clearInterval, Promise, JSON, Math, Date, Map, Set, Array, Number, Object, URLSearchParams, location: { search }, document: { addEventListener() {}, hidden: false }, addEventListener() {} };
+  ctx.window = ctx; ctx.CAOS = { ROOM: 'caos-global' };
   const sb = { channel: (n, o) => new Ch(n, o), async removeChannel(c) { const s = rooms.get(c.name); if (s) { s.delete(c); c.meta = null; [...s].forEach(x => x.fire('presence', 'sync')) } } };
   ctx.CaosCloud = { client: () => sb, uid: () => 'uid-' + id };
   const G = { me: { id, name: id }, others: new Map(), cars: Array.from({ length: 6 }, () => ({ x: 0, y: 0, a: 0, drv: null, rem: null })), coins: Array.from({ length: 50 }, (_, i) => ({ x: 100 + i * 10, y: 100 })), awards: 0, log: [], nc: 0,
@@ -71,10 +71,13 @@ function client(id) {
   await m.cb('CHANNEL_ERROR'); assert(!C.N.on, 'C ficou offline após erro'); await sleep(2100);
   assert(C.N.on, 'C reconectou sozinho'); assert(C.N.peers.length === 2, 'presença refeita');
   console.log('ok 5: reconexão automática');
-  // 6) sala cheia -> vai pra mundo-2
+  // 6) mundo global único: clientes adicionais continuam no mesmo canal
   const many = []; for (let i = 0; i < 16; i++) { const c = client('p' + String(i).padStart(3, '0')); c.N.start(c.G); many.push(c); await sleep(4) } await sleep(100);
-  const full = many.filter(c => c.N.room === 'mundo-2').length; assert(full >= 1, 'quem passou do limite foi pra outra sala');
-  const inRoom1 = new Set(); rooms.get('room:mundo-1').forEach(c => c.meta && inRoom1.add(c.key)); assert(inRoom1.size <= 16, 'mundo-1 respeita o limite: ' + inRoom1.size);
-  console.log('ok 6: limite de sala (' + inRoom1.size + ' no mundo-1, ' + full + ' no mundo-2)');
+  const oldLink = client('legacy', '?sala=secret'); oldLink.N.start(oldLink.G); await sleep(30);
+  assert(many.every(c => c.N.room === 'caos-global'), 'todos permanecem no mundo global');
+  assert.strictEqual(oldLink.N.room, 'caos-global', 'parâmetro de sala antigo é ignorado');
+  const globalPlayers = new Set(); rooms.get('room:caos-global').forEach(c => c.meta && globalPlayers.add(c.key));
+  assert(globalPlayers.size === 19, 'todos os clientes estão no mesmo canal global: ' + globalPlayers.size);
+  console.log('ok 6: mundo global único (' + globalPlayers.size + ' jogadores no mesmo canal)');
   process.exit(0);
 })().catch(e => { console.error('FALHOU:', e.message); process.exit(1) });

@@ -267,7 +267,7 @@ x.textAlign='center';decor.forEach(d=>vis(d)&&dec(d));
  window.CaosWorld&&CaosWorld.after(x,cam,cw,ch,dpr);
  if(started)mini()}
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;T+=dt;if(started)upd(dt);else{cam.x=C+Math.cos(T*.15)*600;cam.y=C+Math.sin(T*.15)*500;cam.z=1;faunaUpd(dt);prev();window.CaosWorld&&CaosWorld.update(dt,false)}draw();requestAnimationFrame(loop)}
-$('go').onclick=async()=>{$('go').disabled=true;if(window.CaosCloud&&CaosCloud.client()&&!CaosCloud.session()){try{await CaosCloud.guest($('nm').value.trim())}catch(_){}}me.name=$('nm').value.trim()||'Ilhéu'+(Math.random()*99|0);me.color=sel;save();$('menu').style.display='none';document.body.classList.add('pl');started=true;net.start();sfx.go();$('go').disabled=false};
+ $('go').onclick=()=>{$('go').disabled=true;me.name=$('nm').value.trim()||'Ilhéu'+(Math.random()*99|0);me.color=sel;save();$('menu').style.display='none';document.body.classList.add('pl');started=true;net.start();sfx.go();$('go').disabled=false};
 $('mn').innerHTML=[...'MAQUINARAMA'].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');
 $('gr').innerHTML='<circle r="34"/>'+Array.from({length:8},(_,i)=>`<rect x="-8" y="-48" width="16" height="22" rx="4" transform="rotate(${i*45})"/>`).join('');
 const tips=['Aperte E (ou o botão 🚗) pra entrar num carro.','Pegue moedas pra comprar chapéus e mascotes na loja 🛍️.','Pise na 🏁 e passe pelos 6 checkpoints: 40 moedas!','Os caranguejos fogem de você. Já os carros… bonk!','Pise na 🎣 da praia e aperte no verde pra fisgar peixe!'];

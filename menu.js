@@ -34,6 +34,16 @@ st.textContent=(skip?'#intro,#load{display:none!important}':'')+`
 #ps{top:calc(150px + env(safe-area-inset-top))}
 #ts{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:31;background:#06323aee;color:#fff;font:700 14px "Trebuchet MS",sans-serif;padding:10px 16px;border-radius:14px;border:2px solid #fff8;display:none;max-width:88vw;text-align:center}`;
 document.head.appendChild(st);
+st.textContent+=`
+#tm{background:radial-gradient(ellipse at 50% 42%,#ff98631c 0,transparent 43%),linear-gradient(145deg,#071f29b8,#071f29df);padding:18px}
+.tc{width:min(390px,92vw);padding:26px 24px 20px;border:1px solid #ffffff35;border-radius:26px;background:linear-gradient(155deg,#183c45f2,#0d2732f5);box-shadow:0 24px 70px #00141dcc;backdrop-filter:blur(16px)}
+.tc small{color:#72e0bd;font-size:10px;letter-spacing:.16em}
+.tt{font:1000 clamp(52px,14vw,68px)/.88 Inter,"Trebuchet MS",system-ui,sans-serif;letter-spacing:-.06em;margin:14px 0 20px;background:linear-gradient(160deg,#fff3c4 4%,#ffd166 48%,#ff715b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 5px 0 #071f29)}
+.mb2{border:1px solid #ffffff3d;border-radius:14px;background:#ffffff0e;box-shadow:0 6px 18px #00131b55;transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.mb2:active{transform:translateY(2px) scale(.99)}.mb2.pri{background:linear-gradient(135deg,#ffdf77,#ffb84d);color:#332714;border-color:#fff8;box-shadow:0 5px 0 #b86e38}
+.vr{color:#c3d3d8}.pc{width:min(390px,92vw);padding:22px 20px;border:1px solid #ffffff35;border-radius:22px;background:linear-gradient(155deg,#183c45f5,#0d2732f7);box-shadow:0 24px 70px #00141dcc;backdrop-filter:blur(14px)}
+#pn{background:#071f29aa;padding:16px}.sg button{background:#ffffff0d;border-color:#ffffff35}.sg button.on{background:#ffd166;color:#332714;border-color:#fff}
+`;
 
 // ---------- helpers ----------
 const hasSave=()=>{const p=rd('caos',null);return !!(p&&p.n)};
@@ -92,7 +102,7 @@ function newGame(){panel('Novo jogo?',`<p>Isso apaga moedas, itens, campanha e p
  ['Cancelar',closeP,'pri']])}
 
 // ---------- título ----------
-const tm=document.createElement('div');tm.id='tm';tm.innerHTML='<div class="tc"><small>MAQUINARAMA STUDIOS apresenta</small><h1 class="tt">Caos<br>Tropical</h1><div id="tbn"></div><p class="vr">v19 • feito em família 💛</p></div>';
+const tm=document.createElement('div');tm.id='tm';tm.innerHTML='<div class="tc"><small>MAQUINARAMA STUDIOS • AÇÃO EM MUNDO ABERTO</small><h1 class="tt">Caos<br>Tropical</h1><div id="tbn"></div><p class="vr">Explore, dirija, aceite trabalhos e cause confusão. Solo funciona; o mundo online é compartilhado quando disponível.</p><p class="vr">feito em família 💛</p></div>';
 document.body.appendChild(tm);document.body.appendChild(Object.assign(document.createElement('div'),{id:'pn'}));document.body.appendChild(Object.assign(document.createElement('div'),{id:'ts'}));
 function showProfile(){tm.style.display='none';const m=g('menu');m.classList.add('on');m.style.display='grid'}
 function showTitle(){const m=g('menu');m.classList.remove('on');tm.style.display='grid'}

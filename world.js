@@ -12,7 +12,7 @@
 
   W.hour = (t = clock()) => 24 * ((t % DAY) / DAY);
   W.rain = (t = clock()) => { const p = t % RAIN_EVERY; return p >= RAIN_LEN ? 0 : Math.min(1, Math.min(p, RAIN_LEN - p) / 12) };
-  const KEY = [[0, 14, 20, 70, .74], [5, 20, 26, 80, .70], [6.5, 255, 150, 110, .28], [8, 255, 200, 150, .08], [10, 255, 255, 255, 0], [16, 255, 255, 255, 0], [17.5, 255, 140, 60, .2], [19, 255, 90, 70, .34], [20.5, 40, 40, 110, .58], [22, 14, 20, 70, .74], [24, 14, 20, 70, .74]];
+  const KEY = [[0, 14, 20, 70, .52], [5, 20, 26, 80, .50], [6.5, 255, 150, 110, .22], [8, 255, 200, 150, .07], [10, 255, 255, 255, 0], [16, 255, 255, 255, 0], [17.5, 255, 140, 60, .15], [19, 255, 90, 70, .25], [20.5, 40, 40, 110, .42], [22, 14, 20, 70, .52], [24, 14, 20, 70, .52]];
   W.tint = h => { let i = 0; while (i < KEY.length - 2 && h >= KEY[i + 1][0]) i++; const a = KEY[i], b = KEY[i + 1], f = (h - a[0]) / (b[0] - a[0]); return [1, 2, 3, 4].map(j => a[j] + (b[j] - a[j]) * f) };
 
   // ---- moradores: rotina por hora (passeia -> praça à noitinha -> dorme em casa) ----
@@ -72,7 +72,7 @@
   // ---- iluminação: camada escura com buracos de luz + brilho neon + chuva ----
   W.after = function (x, cam, cw, ch, dpr) {
     if (!G) return; const t = clock(), h = W.hour(t), rn = W.rain(t); let [tr, tg, tb, ta] = W.tint(h);
-    if (rn > 0) { const k = .45 * rn; tr = lerp(tr, 70, k); tg = lerp(tg, 90, k); tb = lerp(tb, 110, k); ta = Math.min(.85, ta + .22 * rn) }
+    if (rn > 0) { const k = .35 * rn; tr = lerp(tr, 70, k); tg = lerp(tg, 90, k); tb = lerp(tb, 110, k); ta = Math.min(.68, ta + .12 * rn) }
     const night = clamp((ta - .12) / .5), sx = wx => (wx - cam.x) * cam.z + cw / 2, sy = wy => (wy - cam.y) * cam.z + ch / 2;
     const on = (px, py, m) => Math.abs(px - cam.x) < cw / cam.z / 2 + m && Math.abs(py - cam.y) < ch / cam.z / 2 + m;
     LAMPS.forEach(([lx, ly]) => { if (on(lx, ly, 60)) { x.fillStyle = '#2a1a0a'; x.fillRect(lx - 2.5, ly - 28, 5, 28); x.fillStyle = '#0003'; x.beginPath(); x.ellipse(lx, ly + 1, 9, 4, 0, 0, 7); x.fill() } });

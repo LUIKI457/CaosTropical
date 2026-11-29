@@ -1,4 +1,4 @@
-const V='caos-v19',F=['./','index.html','game.js','chaos.js','chars.js','extra.js','city.js','menu.js','tutorial.js','config.js','net.js','cloud.js','social.js','world.js','manifest.webmanifest','icon.svg'];
+const V='caos-v20',F=['./','index.html','game.js','chaos.js','chars.js','extra.js','city.js','menu.js','tutorial.js','config.js','net.js','cloud.js','social.js','world.js','manifest.webmanifest','icon.svg'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // network-first só pro próprio site (CDN e Supabase passam direto); offline cai no cache

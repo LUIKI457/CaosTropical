@@ -1,4 +1,4 @@
-/* social.js — interface de conta, jogadores online, amigos, mensagens privadas e convites. */
+/* social.js — interface de conta, jogadores online, amigos e mensagens privadas. */
 (function () {
   'use strict';
   const C = window.CaosCloud, N = window.CaosNet; let G = null, tab = 'online', chat = null, friends = [], unread = 0, msg = '';
@@ -18,6 +18,7 @@
 #toast{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);z-index:45;display:flex;flex-direction:column;gap:6px;width:min(360px,92vw)}
 .tt{background:#0a4f5af0;color:#fff;border:2px solid #fff;border-radius:12px;padding:8px 10px;font:14px system-ui,sans-serif}`;
   document.head.append(st);
+  st.textContent+=`#soc{background:#071f29c9;backdrop-filter:blur(5px)}#sc2{background:linear-gradient(155deg,#183c45,#0d2732);border:1px solid #ffffff45;border-radius:22px;box-shadow:0 24px 70px #00141dcc}.stab button.act,.sb.y{background:#ffd166;color:#332714}.sb{background:#ffffff16;color:#fff;border:1px solid #ffffff30}.sb.r{background:#e34b5f;color:#fff}.tt{background:#102a35f2;border:1px solid #ffffff50;border-radius:14px}`;
   const soc = el('div', { id: 'soc' }), card = el('div', { id: 'sc2' }); soc.append(card);
   soc.addEventListener('pointerdown', e => { if (e.target === soc) close() });
   const toast = el('div', { id: 'toast' }); document.body.append(soc, toast);
@@ -37,12 +38,10 @@
     if (msg) card.append(el('p', { className: 'sm', textContent: msg }));
     if (tab === 'online') await rOnline(); else if (tab === 'amigos') await rFriends(); else rAccount();
   }
-  const roomLabel = r => !r ? '' : /^mundo-(\d+)$/.test(r) ? 'Mundo ' + r.split('-')[1] : 'Sala privada';
+  const roomLabel = r => r === 'caos-global' ? 'Mundo global' : '';
   async function rOnline() {
     const mine = N.room;
-    card.append(el('div', { className: 'sm', textContent: '📍 Você está: ' + (N.on ? roomLabel(mine) + ' • ' + N.peers.length + ' na sala' : 'sem conexão (jogando solo)') }));
-    const row = el('div', { className: 'sr' }, btn('🔒 Criar sala privada', () => { const c = Math.random().toString(36).slice(2, 8); N.join('sala-' + c); history.replaceState(null, '', '?sala=' + c); msg = 'Sala criada! Convide amigos na aba Amigos ou mande o link.'; render() }, 'y'), btn('🌍 Mundo público', () => { history.replaceState(null, '', location.pathname); N.join('mundo-1'); msg = ''; render() }));
-    card.append(row);
+    card.append(el('div', { className: 'sm', textContent: N.on ? '🌍 Mundo global • ' + N.peers.length + ' online' : 'Solo • multiplayer indisponível no momento' }));
     const list = N.lobby.filter(p => p.id !== G.me.id);
     if (!list.length) card.append(el('p', { className: 'sm', textContent: N.on ? 'Ninguém mais online agora. Chame alguém!' : 'Conecte-se pra ver quem está online.' }));
     const fr = new Set(friends.filter(f => f.status === 'accepted').map(f => f.uid));
@@ -74,13 +73,8 @@
     if (!ok.length) card.append(el('p', { className: 'sm', textContent: 'Ainda sem amigos. Adicione alguém da aba Online.' }));
     ok.forEach(f => { const o = online.get(f.uid);
       card.append(el('div', { className: 'sr' }, el('i', { className: 'dot' + (o ? '' : ' off') }), el('b', { textContent: f.name }), el('span', { className: 'sm', textContent: o ? roomLabel(o.room) : 'offline' }),
-        btn('💬', () => { chat = f; unread = 0; badge(); render() }), btn('🎮', () => invite(f)), btn('🗑', async () => { if (confirm('Desfazer amizade com ' + f.name + '?')) { await C.unfriend(f.fid); render() } }, 'r'))) });
+        btn('💬', () => { chat = f; unread = 0; badge(); render() }), btn('🗑', async () => { if (confirm('Desfazer amizade com ' + f.name + '?')) { await C.unfriend(f.fid); render() } }, 'r'))) });
   }
-  async function invite(f) {
-    let r = N.room; if (!/^sala-/.test(r || '')) { const c = Math.random().toString(36).slice(2, 8); await N.join('sala-' + c); r = 'sala-' + c; history.replaceState(null, '', '?sala=' + c) }
-    const x = await C.sendDm(f.uid, '[[convite:' + r.slice(5) + ']]'); msg = x.ok ? 'Convite enviado pra ' + f.name + '! Você já está na sala.' : x.reason; render();
-  }
-  const INV = /^\[\[convite:([a-z0-9]{3,12})\]\]$/i;
   async function rChat() {
     const me = C.uid(), rows = await C.thread(chat.uid), box = el('div', { className: 'msgs' });
     rows.forEach(m => box.append(bubble(m, me)));
@@ -91,9 +85,8 @@
     box.scrollTop = box.scrollHeight;
   }
   function bubble(m, me) {
-    const mine = m.sender === me, i = INV.exec(m.body), b = el('div', { className: 'bub ' + (mine ? 'me' : 'th') });
-    if (i) { b.append(mine ? '🎮 Você enviou um convite' : '🎮 Convite pra jogar! '); if (!mine) b.append(btn('Entrar', () => { N.join('sala-' + i[1].toLowerCase()); history.replaceState(null, '', '?sala=' + i[1].toLowerCase()); close() }, 'y')) }
-    else b.textContent = m.body; return b;
+    const mine = m.sender === me, b = el('div', { className: 'bub ' + (mine ? 'me' : 'th') });
+    b.textContent = m.body; return b;
   }
   function rAccount() {
     const s = status(), p = C.profile();
@@ -114,9 +107,8 @@
       btn('🎭 Jogar como convidado', () => go(() => C.guest())));
   }
   C && C.onEvt('dm', m => {
-    if (m.recipient !== C.uid()) return; const i = INV.exec(m.body), f = friends.find(x => x.uid === m.sender), who = f ? f.name : 'Alguém';
-    if (i) tip('🎮 ' + who + ' te convidou!', [btn('Entrar', () => { N.join('sala-' + i[1].toLowerCase()); history.replaceState(null, '', '?sala=' + i[1].toLowerCase()) }, 'y')]);
-    else tip('💬 ' + who + ': ' + m.body.slice(0, 60));
+    if (m.recipient !== C.uid()) return; const f = friends.find(x => x.uid === m.sender), who = f ? f.name : 'Alguém';
+    tip('💬 ' + who + ': ' + m.body.slice(0, 60));
     if (!(soc.classList.contains('show') && chat && chat.uid === m.sender)) { unread++; badge() } else render();
   });
   C && C.onEvt('friends', async () => { friends = await C.friends(); if (soc.classList.contains('show') && tab === 'amigos') render(); else tip('🤝 Atualização de amizades') });
